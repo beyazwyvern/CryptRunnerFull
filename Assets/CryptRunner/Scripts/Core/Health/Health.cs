@@ -17,7 +17,7 @@ namespace RogueMini.Core
         public bool IsDead { get { return Current <= 0; } }
 
         // other scripts can listen to this event.
-        // Example: enemy.Died += DropLoot;
+        // like enemy.Died += DropLoot;
         public event Action Died;
 
         // creates a new Health that starts full. Max must be at least 1.
@@ -31,12 +31,12 @@ namespace RogueMini.Core
         // removes hit points and returns how many were really removed.
         public int TakeDamage(int amount)
         {
-            if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));   // negative damage is a bug
-            if (IsDead) return 0;                       // already dead: nothing happens
+            if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+            if (IsDead) return 0;
 
-            int dealt = Math.Min(amount, Current);      // never go below 0
+            int dealt = Math.Min(amount, Current);
             Current -= dealt;
-            if (Current == 0) Died?.Invoke();           // tell the listeners (only happens once)
+            if (Current == 0) Died?.Invoke();
             return dealt;
         }
 
@@ -45,7 +45,7 @@ namespace RogueMini.Core
         {
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
             if (IsDead) return 0;                       
-            // the dead cannot be healed
+            // we shan't heal the dead M'lord
 
             int healed = Math.Min(amount, Max - Current);
             Current += healed;

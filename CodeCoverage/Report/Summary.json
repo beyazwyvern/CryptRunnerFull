@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "generatedon": "2026-12-11T16:19:15Z",
+    "parser": "MultiReportParser (2x OpenCoverParser)",
+    "assemblies": 1,
+    "classes": 8,
+    "files": 8,
+    "coveredlines": 94,
+    "uncoveredlines": 0,
+    "coverablelines": 94,
+    "totallines": 356,
+    "linecoverage": 100,
+    "coveredbranches": 0,
+    "totalbranches": 0,
+    "coveredmethods": 33,
+    "totalmethods": 33,
+    "methodcoverage": 100
+ },
+  "coverage": {
+    "assemblies": [
+      { "name": "RogueMini.Core", "classes": 8, "coverage": 100, "coveredlines": 94, "coverablelines": 94, "totallines": 356, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 33, "totalmethods": 33, "classesinassembly": [
+        { "name": "RogueMini.Core.AttackCooldown", "coverage": 100, "coveredlines": 12, "coverablelines": 12, "totallines": 44, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 4, "totalmethods": 4 },
+        { "name": "RogueMini.Core.CombatSystem", "coverage": 100, "coveredlines": 5, "coverablelines": 5, "totallines": 43, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 3, "totalmethods": 3 },
+        { "name": "RogueMini.Core.EnemyBrain", "coverage": 100, "coveredlines": 22, "coverablelines": 22, "totallines": 62, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 6, "totalmethods": 6 },
+        { "name": "RogueMini.Core.Health", "coverage": 100, "coveredlines": 19, "coverablelines": 19, "totallines": 55, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 7, "totalmethods": 7 },
+        { "name": "RogueMini.Core.Inventory", "coverage": 100, "coveredlines": 17, "coverablelines": 17, "totallines": 57, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 7, "totalmethods": 7 },
+        { "name": "RogueMini.Core.LootTable", "coverage": 100, "coveredlines": 4, "coverablelines": 4, "totallines": 28, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 1, "totalmethods": 1 },
+        { "name": "RogueMini.Core.MovementCalculator", "coverage": 100, "coveredlines": 10, "coverablelines": 10, "totallines": 40, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 2, "totalmethods": 2 },
+        { "name": "RogueMini.Core.Vec2", "coverage": 100, "coveredlines": 5, "coverablelines": 5, "totallines": 27, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 3, "totalmethods": 3 } ] } ]
+  }
+}

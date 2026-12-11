@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CoverageReport scope="Summary">
+  <Summary>
+    <Generatedon>12/11/2026 - 7:19:15 PM</Generatedon>
+    <Parser>MultiReportParser (2x OpenCoverParser)</Parser>
+    <Assemblies>1</Assemblies>
+    <Classes>8</Classes>
+    <Files>8</Files>
+    <Coveredlines>94</Coveredlines>
+    <Uncoveredlines>0</Uncoveredlines>
+    <Coverablelines>94</Coverablelines>
+    <Totallines>356</Totallines>
+    <Linecoverage>100</Linecoverage>
+    <Coveredbranches>0</Coveredbranches>
+    <Totalbranches>0</Totalbranches>
+    <Coveredmethods>33</Coveredmethods>
+    <Totalmethods>33</Totalmethods>
+    <Methodcoverage>100</Methodcoverage>
+  </Summary>
+  <Coverage>
+    <Assembly name="RogueMini.Core" classes="8" coverage="100" coveredlines="94" coverablelines="94" totallines="356" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="33" totalmethods="33" methodcoverage="100">
+      <Class name="RogueMini.Core.AttackCooldown" coverage="100" coveredlines="12" coverablelines="12" totallines="44" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="RogueMini.Core.CombatSystem" coverage="100" coveredlines="5" coverablelines="5" totallines="43" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="RogueMini.Core.EnemyBrain" coverage="100" coveredlines="22" coverablelines="22" totallines="62" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="RogueMini.Core.Health" coverage="100" coveredlines="19" coverablelines="19" totallines="55" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="RogueMini.Core.Inventory" coverage="100" coveredlines="17" coverablelines="17" totallines="57" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="RogueMini.Core.LootTable" coverage="100" coveredlines="4" coverablelines="4" totallines="28" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="RogueMini.Core.MovementCalculator" coverage="100" coveredlines="10" coverablelines="10" totallines="40" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="RogueMini.Core.Vec2" coverage="100" coveredlines="5" coverablelines="5" totallines="27" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+    </Assembly>
+  </Coverage>
+</CoverageReport>
