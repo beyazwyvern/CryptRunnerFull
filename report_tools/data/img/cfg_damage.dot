@@ -1,0 +1,13 @@
+digraph G { dpi=200; rankdir=TB; nodesep=0.45; ranksep=0.4;
+ node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f4f7ee", color="#4b6a2a"];
+ edge [fontname="DejaVu Sans", fontsize=10];
+ A [label="A: baseDamage < 0", shape=diamond, fillcolor="#fff4d6", color="#a07a00"];
+ B [label="B: throw ArgumentOutOfRange"];
+ C [label="C: isCritical", shape=diamond, fillcolor="#fff4d6", color="#a07a00"];
+ D [label="D: return base * 2"];
+ E [label="E: return base"];
+ X [label="exit", shape=oval, fillcolor="#e8e8e8", color="#666666"];
+ A -> B [label="T"]; A -> C [label="F"];
+ C -> D [label="T"]; C -> E [label="F"];
+ B -> X; D -> X; E -> X;
+}

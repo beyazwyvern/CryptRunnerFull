@@ -1,0 +1,15 @@
+digraph G { dpi=200; rankdir=TB; nodesep=0.45; ranksep=0.4;
+ node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f4f7ee", color="#4b6a2a"];
+ edge [fontname="DejaVu Sans", fontsize=10];
+ A [label="A: if (speed < 0)", shape=diamond, fillcolor="#fff4d6", color="#a07a00"];
+ B [label="B: throw ArgumentOutOfRange"];
+ C [label="C: mag = sqrt(x² + y²)"];
+ E [label="E: if (mag > 1)", shape=diamond, fillcolor="#fff4d6", color="#a07a00"];
+ F [label="F: x /= mag; y /= mag"];
+ G [label="G: return (x*speed, y*speed)"];
+ X [label="exit", shape=oval, fillcolor="#e8e8e8", color="#666666"];
+ A -> B [label="T"]; A -> C [label="F"];
+ C -> E;
+ E -> F [label="T"]; E -> G [label="F"]; F -> G;
+ B -> X; G -> X;
+}

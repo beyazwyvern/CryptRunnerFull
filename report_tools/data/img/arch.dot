@@ -1,0 +1,12 @@
+digraph G { dpi=200; rankdir=TB; compound=true; nodesep=0.35; ranksep=0.7;
+ node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#2b4c7e", fillcolor="#eef3fb"];
+ edge [color="#555555"];
+ subgraph cluster_game { label="Game scripts in the scene (Assembly-CSharp - thin, not unit-tested; validated by play-testing)"; fontname="DejaVu Sans"; fontsize=11; style=dashed; color="#a07a00";
+   GB [label="GameManager\n(loot, win/lose, restart)\nGameHUD"]; PC [label="PlayerMovement\nPlayerCombat, Sword\nPlayerStats"]; EC [label="Enemy\n(chase, touch)"]; PI [label="Pickup\n(Coin, Potion prefabs)"]; }
+ subgraph cluster_core { label="RogueMini.Core  (pure C#, no UnityEngine - fully unit-testable)"; fontname="DejaVu Sans"; fontsize=11; style=filled; fillcolor="#f7fbf2"; color="#4b6a2a";
+   MV [label="MovementCalculator\nVec2"]; HP [label="Health"]; CB [label="CombatSystem\nAttackCooldown"]; LT [label="LootTable\nInventory"]; AI [label="EnemyBrain\n(FSM)"]; }
+ subgraph cluster_tests { label="RogueMini.Tests (EditMode, NUnit) - 92 test cases"; fontname="DejaVu Sans"; fontsize=11; style=filled; fillcolor="#fdf3f3"; color="#8a2b2b";
+   TS [label="Functional / Model-based /\nStructural / Integration tests", fillcolor="#fbe9e9", color="#8a2b2b"]; }
+ PC -> MV; PC -> CB; PC -> HP; PC -> LT; EC -> AI; EC -> CB; EC -> HP; EC -> LT; PI -> LT; PI -> CB; GB -> LT; GB -> PC; GB -> EC; GB -> PI;
+ TS -> MV [lhead=cluster_core, style=dotted]; 
+}

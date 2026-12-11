@@ -1,0 +1,1429 @@
+[
+ {
+  "id": "H01",
+  "mod": "Health",
+  "tech": "EP",
+  "desc": "New Health starts full and alive",
+  "inp": "Health(100)",
+  "exp": "Current=100, Max=100, IsDead=false",
+  "target": "Initialisation fault -> wrong starting HP",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Redundancy",
+   "Partition"
+  ],
+  "prin": "<b>Redundancy</b>: initial state of the spec made explicit<br/><b>Partition</b>: one unit tested alone"
+ },
+ {
+  "id": "H02",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Constructor rejects zero max HP",
+  "inp": "Health(0)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check -> invalid object (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: invalid Max rejected at construction<br/><b>Sensitivity</b>: fails immediately, every time"
+ },
+ {
+  "id": "H03",
+  "mod": "Health",
+  "tech": "EP",
+  "desc": "Constructor rejects negative max HP",
+  "inp": "Health(-5)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check -> invalid object (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: invalid Max rejected at construction<br/><b>Sensitivity</b>: fails immediately, every time"
+ },
+ {
+  "id": "H04",
+  "mod": "Health",
+  "tech": "EP",
+  "desc": "Normal damage reduces HP",
+  "inp": "TakeDamage(30) on 100 HP",
+  "exp": "Current=70, returns 30",
+  "target": "Wrong arithmetic -> wrong HP after damage",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition",
+   "Visibility"
+  ],
+  "prin": "<b>Partition</b>: normal-damage equivalence class<br/><b>Visibility</b>: returned damage observable"
+ },
+ {
+  "id": "H05",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Zero damage changes nothing",
+  "inp": "TakeDamage(0)",
+  "exp": "Current=100, returns 0",
+  "target": "Boundary: zero amount (off-by-one)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: zero edge value fails deterministically"
+ },
+ {
+  "id": "H06",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Negative damage rejected",
+  "inp": "TakeDamage(-1)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check -> damage heals target",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Restriction"
+  ],
+  "prin": "<b>Sensitivity</b>: invalid damage fails immediately<br/><b>Restriction</b>: domain of damage restricted to &ge; 0"
+ },
+ {
+  "id": "H07",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Damage = current HP kills exactly; Died fires once",
+  "inp": "TakeDamage(100) on 100 HP",
+  "exp": "Current=0, IsDead=true, Died raised 1x",
+  "target": "Off-by-one at kill boundary -> death missed or event twice (P2)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Visibility",
+   "Sensitivity"
+  ],
+  "prin": "<b>Visibility</b>: Died event counted and observed<br/><b>Sensitivity</b>: exact kill boundary"
+ },
+ {
+  "id": "H08",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Damage = current-1 leaves 1 HP",
+  "inp": "TakeDamage(99) on 100 HP",
+  "exp": "Current=1, IsDead=false, Died not raised",
+  "target": "Off-by-one -> premature death",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: 1-HP boundary fails every run"
+ },
+ {
+  "id": "H09",
+  "mod": "Health",
+  "tech": "EP",
+  "desc": "Overkill damage clamps at 0",
+  "inp": "TakeDamage(150) on 100 HP",
+  "exp": "Current=0 (not negative), returns 100",
+  "target": "Missing clamp -> negative HP (invariant P1)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: HP restricted to [0, Max] (P1)<br/><b>Sensitivity</b>: negative HP would be visible every run"
+ },
+ {
+  "id": "H10",
+  "mod": "Health",
+  "tech": "EP",
+  "desc": "Damaging a dead entity does nothing",
+  "inp": "TakeDamage(10) after death",
+  "exp": "returns 0, Died raised only once in total",
+  "target": "Missing dead check -> Died raised twice (P2)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Visibility"
+  ],
+  "prin": "<b>Restriction</b>: dead state is absorbing (P2)<br/><b>Visibility</b>: event count observed"
+ },
+ {
+  "id": "H11",
+  "mod": "Health",
+  "tech": "EP",
+  "desc": "Normal heal",
+  "inp": "Heal(20) on 50/100",
+  "exp": "Current=70, returns 20",
+  "target": "Wrong arithmetic -> wrong HP after heal",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: normal-heal equivalence class"
+ },
+ {
+  "id": "H12",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Heal beyond max is capped",
+  "inp": "Heal(50) on 90/100",
+  "exp": "Current=100, returns 10",
+  "target": "Missing cap -> HP above Max (invariant P1)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: HP capped at Max (P1)<br/><b>Sensitivity</b>: boundary 90 + 50"
+ },
+ {
+  "id": "H13",
+  "mod": "Health",
+  "tech": "EP",
+  "desc": "Cannot heal the dead",
+  "inp": "Heal(10) after death",
+  "exp": "returns 0, Current=0",
+  "target": "Missing dead check -> revival (P2)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: no revival from Dead (P2)"
+ },
+ {
+  "id": "H14",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Negative heal rejected",
+  "inp": "Heal(-1)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check -> heal damages target",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: invalid heal fails immediately"
+ },
+ {
+  "id": "H15",
+  "mod": "Health",
+  "tech": "BVA",
+  "desc": "Heal at full HP restores nothing",
+  "inp": "Heal(10) on 100/100",
+  "exp": "returns 0, Current=100",
+  "target": "Boundary: heal at Max",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Restriction"
+  ],
+  "prin": "<b>Sensitivity</b>: edge at Max HP<br/><b>Restriction</b>: heal never exceeds Max"
+ },
+ {
+  "id": "M01",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "No key pressed -> no movement",
+  "inp": "(0,0), speed 5",
+  "exp": "Velocity (0,0)",
+  "target": "Movement without a key press -> drift",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: no-key equivalence class"
+ },
+ {
+  "id": "M02",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Left key moves left at full speed",
+  "inp": "(-1,0), speed 5",
+  "exp": "Velocity (-5,0)",
+  "target": "Wrong sign or axis for a key",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: single-key (cardinal) class, negative direction"
+ },
+ {
+  "id": "M03",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Up key moves up at full speed",
+  "inp": "(0,1), speed 10",
+  "exp": "Velocity (0,10)",
+  "target": "Wrong sign or axis for a key",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: single-key (cardinal) class, vertical axis"
+ },
+ {
+  "id": "M04",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Full input moves at full speed",
+  "inp": "(1,0), speed 10",
+  "exp": "Velocity (10,0)",
+  "target": "Wrong arithmetic at full input",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: full-input equivalence class"
+ },
+ {
+  "id": "M05",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Diagonal is normalised (no faster diagonal)",
+  "inp": "(1,1), speed 5",
+  "exp": "Magnitude of velocity = 5, components 3.5355",
+  "target": "Missing normalisation -> faster diagonal (P3)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: |velocity| restricted to speed (P3)<br/><b>Sensitivity</b>: faster diagonal fails every run"
+ },
+ {
+  "id": "M06",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Diagonal down-left is normalised",
+  "inp": "(-1,-1), speed 10",
+  "exp": "Magnitude of velocity = 10, components -7.0711",
+  "target": "Normalisation loses sign or is skipped for one quadrant (P3)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: |velocity| restricted to speed (P3)<br/><b>Sensitivity</b>: a missing normalisation fails every run"
+ },
+ {
+  "id": "M07",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Diagonal up-left is normalised",
+  "inp": "(-1,1), speed 10",
+  "exp": "Magnitude of velocity = 10, components -7.0711 and 7.0711",
+  "target": "Normalisation applied to one axis only (P3)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: |velocity| restricted to speed (P3)<br/><b>Sensitivity</b>: a one-axis fault fails every run"
+ },
+ {
+  "id": "M08",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Negative speed rejected",
+  "inp": "speed -1",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Restriction"
+  ],
+  "prin": "<b>Sensitivity</b>: invalid speed fails immediately<br/><b>Restriction</b>: speed restricted to &ge; 0"
+ },
+ {
+  "id": "M09",
+  "mod": "Movement",
+  "tech": "BVA",
+  "desc": "Zero speed gives zero velocity",
+  "inp": "(1,0), speed 0",
+  "exp": "Velocity (0,0)",
+  "target": "Degenerate speed value",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: degenerate speed class"
+ },
+ {
+  "id": "M10",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Position inside bounds unchanged",
+  "inp": "pos (1,1), bounds +-8 x +-4.5",
+  "exp": "(1,1)",
+  "target": "Clamp wrongly alters valid position",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: in-bounds equivalence class"
+ },
+ {
+  "id": "M11",
+  "mod": "Movement",
+  "tech": "BVA",
+  "desc": "X beyond right wall clamped",
+  "inp": "pos (9,0)",
+  "exp": "(8,0)",
+  "target": "Missing clamp -> leaves arena (x)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: position restricted to the arena<br/><b>Sensitivity</b>: boundary beyond the wall"
+ },
+ {
+  "id": "M12",
+  "mod": "Movement",
+  "tech": "BVA",
+  "desc": "Y below floor clamped",
+  "inp": "pos (0,-6)",
+  "exp": "(0,-4.5)",
+  "target": "Missing clamp -> leaves arena (y)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: position restricted to the arena<br/><b>Sensitivity</b>: boundary beyond the wall"
+ },
+ {
+  "id": "M13",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Invalid bounds rejected",
+  "inp": "minX 5 > maxX -5",
+  "exp": "ArgumentException",
+  "target": "Missing input check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: invalid bounds fail immediately"
+ },
+ {
+  "id": "M14",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Down key moves down at full speed",
+  "inp": "(0,-1), speed 5",
+  "exp": "Velocity (0,-5)",
+  "target": "Wrong sign or axis for a key",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: single-key class, vertical axis, negative direction"
+ },
+ {
+  "id": "M15",
+  "mod": "Movement",
+  "tech": "EP",
+  "desc": "Diagonal down-right is normalised",
+  "inp": "(1,-1), speed 5",
+  "exp": "Magnitude of velocity = 5, components 3.5355 and -3.5355",
+  "target": "Normalisation applied to one axis only (P3)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: |velocity| restricted to speed (P3)<br/><b>Sensitivity</b>: a one-axis fault fails every run"
+ },
+ {
+  "id": "V01",
+  "mod": "Vec2",
+  "tech": "EP",
+  "desc": "Distance of a 3-4-5 triangle",
+  "inp": "Distance((0,0),(3,4))",
+  "exp": "5",
+  "target": "Wrong distance formula -> wrong range and AI decisions",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Redundancy"
+  ],
+  "prin": "<b>Redundancy</b>: independent known value (3-4-5) cross-checks the formula"
+ },
+ {
+  "id": "C01",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Normal hit deals the base damage",
+  "inp": "base 10, no crit",
+  "exp": "10",
+  "target": "Wrong arithmetic in base formula",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: equivalence class of the damage formula"
+ },
+ {
+  "id": "C02",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Critical hit doubles the damage",
+  "inp": "base 10, crit",
+  "exp": "20",
+  "target": "Wrong crit multiplier",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: equivalence class of the damage formula"
+ },
+ {
+  "id": "C03",
+  "mod": "Combat",
+  "tech": "BVA",
+  "desc": "Zero base damage deals nothing, even on a crit",
+  "inp": "base 0, crit",
+  "exp": "0",
+  "target": "Special case: zero base damage",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: equivalence class of the damage formula"
+ },
+ {
+  "id": "C04",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Negative base damage rejected",
+  "inp": "base -1",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Restriction"
+  ],
+  "prin": "<b>Sensitivity</b>: invalid input fails immediately<br/><b>Restriction</b>: domain restricted to &ge; 0"
+ },
+ {
+  "id": "C05",
+  "mod": "Combat",
+  "tech": "BVA",
+  "desc": "Distance exactly equal to the attack reach is a hit",
+  "inp": "IsInRange(1.5, 1.5)",
+  "exp": "true",
+  "target": "Relational operator fault -> hit at exact range missed",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Redundancy"
+  ],
+  "prin": "<b>Sensitivity</b>: inclusive boundary fails every run<br/><b>Redundancy</b>: range rule is stated as inclusive"
+ },
+ {
+  "id": "C06",
+  "mod": "Combat",
+  "tech": "BVA",
+  "desc": "Distance just beyond range is a miss",
+  "inp": "IsInRange(1.51, 1.5)",
+  "exp": "false",
+  "target": "Range check too generous",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: just beyond the boundary"
+ },
+ {
+  "id": "C07",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Distance well inside the reach is a hit",
+  "inp": "IsInRange(0.5, 1.5)",
+  "exp": "true",
+  "target": "Correctness inside range",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: equivalence class of the damage formula"
+ },
+ {
+  "id": "C08",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Negative distance is invalid -> false",
+  "inp": "IsInRange(-1, 1.5)",
+  "exp": "false",
+  "target": "Invalid distance handled safely",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: invalid distance mapped to \"miss\""
+ },
+ {
+  "id": "C09",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Target straight ahead is inside the sword arc",
+  "inp": "facing (1,0), target offset (3,0)",
+  "exp": "true",
+  "target": "Arc check wrong for the main direction",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: equivalence class &ldquo;in front&rdquo;"
+ },
+ {
+  "id": "C10",
+  "mod": "Combat",
+  "tech": "BVA",
+  "desc": "Target exactly at the side edge (90 degrees) is inside the arc",
+  "inp": "facing (0,1), target offset (1,0)",
+  "exp": "true",
+  "target": "Relational operator fault (&ge; vs &gt;) -> arc edge missed",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Redundancy"
+  ],
+  "prin": "<b>Sensitivity</b>: inclusive edge fails every run<br/><b>Redundancy</b>: the edge rule is stated as inclusive"
+ },
+ {
+  "id": "C11",
+  "mod": "Combat",
+  "tech": "BVA",
+  "desc": "Target just behind the side edge is outside the arc",
+  "inp": "facing (1,0), target offset (-0.01,2)",
+  "exp": "false",
+  "target": "Arc too wide (hits enemies behind the player)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: just beyond the boundary"
+ },
+ {
+  "id": "C12",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Target straight behind is outside the arc",
+  "inp": "facing (1,0), target offset (-3,0)",
+  "exp": "false",
+  "target": "Arc check wrong for the opposite direction",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: equivalence class &ldquo;behind&rdquo;"
+ },
+ {
+  "id": "C13",
+  "mod": "Combat",
+  "tech": "BVA",
+  "desc": "Target on top of the attacker counts as in front [single]",
+  "inp": "facing (1,0), target offset (0,0)",
+  "exp": "true",
+  "target": "Zero offset mishandled (special value)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: special value handled by the same rule<br/><b>Sensitivity</b>: zero offset sits exactly on the edge"
+ },
+ {
+  "id": "C14",
+  "mod": "Combat",
+  "tech": "EP",
+  "desc": "Zero facing vector rejected [error]",
+  "inp": "facing (0,0)",
+  "exp": "ArgumentException",
+  "target": "Missing input check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: direction must be non-zero"
+ },
+ {
+  "id": "K01",
+  "mod": "Cooldown",
+  "tech": "EP",
+  "desc": "New cooldown is ready",
+  "inp": "AttackCooldown(1.0)",
+  "exp": "CanAttack=true",
+  "target": "Initialisation fault -> cannot attack at start",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: initial-state class"
+ },
+ {
+  "id": "K02",
+  "mod": "Cooldown",
+  "tech": "EP",
+  "desc": "Attacking starts the cooldown",
+  "inp": "TryAttack()",
+  "exp": "returns true; CanAttack=false",
+  "target": "State not updated -> no cooldown",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Visibility"
+  ],
+  "prin": "<b>Visibility</b>: CanAttack observable"
+ },
+ {
+  "id": "K03",
+  "mod": "Cooldown",
+  "tech": "EP",
+  "desc": "Second attack during cooldown is refused",
+  "inp": "TryAttack(); TryAttack()",
+  "exp": "2nd returns false",
+  "target": "Missing rate limit -> attack spam",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: attack rate restricted by the cooldown"
+ },
+ {
+  "id": "K04",
+  "mod": "Cooldown",
+  "tech": "BVA",
+  "desc": "Partial tick keeps cooldown active",
+  "inp": "TryAttack(); Tick(0.5)",
+  "exp": "CanAttack=false",
+  "target": "Premature re-arm",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: boundary of the time step"
+ },
+ {
+  "id": "K05",
+  "mod": "Cooldown",
+  "tech": "BVA",
+  "desc": "Tick equal to duration re-arms",
+  "inp": "TryAttack(); Tick(1.0)",
+  "exp": "CanAttack=true",
+  "target": "Boundary: tick = duration",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: boundary of the time step"
+ },
+ {
+  "id": "K06",
+  "mod": "Cooldown",
+  "tech": "EP",
+  "desc": "Over-long tick does not bank extra time",
+  "inp": "Tick(5.0) then attack, Tick(0.9)",
+  "exp": "2nd cooldown still active",
+  "target": "Accumulation fault -> banked time, faster attacks",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: remaining time bounded below by 0<br/><b>Sensitivity</b>: accumulation fault fails every run"
+ },
+ {
+  "id": "K07",
+  "mod": "Cooldown",
+  "tech": "BVA",
+  "desc": "Zero duration rejected",
+  "inp": "AttackCooldown(0)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: invalid duration rejected up front"
+ },
+ {
+  "id": "K08",
+  "mod": "Cooldown",
+  "tech": "EP",
+  "desc": "Negative delta time rejected",
+  "inp": "Tick(-0.1)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: invalid time step fails immediately"
+ },
+ {
+  "id": "L01",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Lowest roll -> nothing",
+  "inp": "Roll(0.0)",
+  "exp": "None",
+  "target": "Lower domain boundary",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: random roll injected: test is deterministic<br/><b>Sensitivity</b>: lowest domain value"
+ },
+ {
+  "id": "L02",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Just below 0.50 -> nothing",
+  "inp": "Roll(0.4999)",
+  "exp": "None",
+  "target": "Boundary just below cut-off 0.50",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Restriction"
+  ],
+  "prin": "<b>Sensitivity</b>: value just below a cut-off<br/><b>Restriction</b>: injected roll removes randomness"
+ },
+ {
+  "id": "L03",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Exactly 0.50 -> coin",
+  "inp": "Roll(0.50)",
+  "exp": "Coin",
+  "target": "Relational operator fault at cut-off 0.50",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Redundancy"
+  ],
+  "prin": "<b>Sensitivity</b>: wrong operator at the cut-off fails every run<br/><b>Redundancy</b>: cut-offs are named constants"
+ },
+ {
+  "id": "L04",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Just below 0.80 -> coin",
+  "inp": "Roll(0.7999)",
+  "exp": "Coin",
+  "target": "Boundary just below cut-off 0.80",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Restriction"
+  ],
+  "prin": "<b>Sensitivity</b>: value just below a cut-off<br/><b>Restriction</b>: injected roll removes randomness"
+ },
+ {
+  "id": "L05",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Exactly 0.80 -> potion",
+  "inp": "Roll(0.80)",
+  "exp": "HealthPotion",
+  "target": "Relational operator fault at cut-off 0.80",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Redundancy"
+  ],
+  "prin": "<b>Sensitivity</b>: wrong operator at the cut-off fails every run<br/><b>Redundancy</b>: cut-offs are named constants"
+ },
+ {
+  "id": "L06",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Highest valid roll -> potion",
+  "inp": "Roll(0.9999)",
+  "exp": "HealthPotion",
+  "target": "Upper domain boundary",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: highest domain value"
+ },
+ {
+  "id": "L07",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Negative roll rejected",
+  "inp": "Roll(-0.01)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing domain check [0,1) (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: domain [0,1) enforced<br/><b>Sensitivity</b>: invalid roll fails immediately"
+ },
+ {
+  "id": "L08",
+  "mod": "Loot",
+  "tech": "BVA",
+  "desc": "Roll of 1.0 rejected (range is [0,1))",
+  "inp": "Roll(1.0)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing domain check [0,1) (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Feedback",
+   "Restriction"
+  ],
+  "prin": "<b>Feedback</b>: INC-01: Unity Random.value can return 1.0<br/><b>Restriction</b>: domain [0,1) enforced"
+ },
+ {
+  "id": "L09",
+  "mod": "Loot",
+  "tech": "EP",
+  "desc": "Drop distribution matches table",
+  "inp": "10,000 evenly spaced rolls",
+  "exp": "None 5000, Coin 3000, Potion 2000",
+  "target": "Reliability: distribution equals usage profile (P5)",
+  "dep": "Reliability",
+  "vv": "Ver",
+  "pl": [
+   "Redundancy",
+   "Restriction",
+   "Partition"
+  ],
+  "prin": "<b>Redundancy</b>: frequencies re-derive the cut-offs independently<br/><b>Restriction</b>: injected roll makes randomness measurable<br/><b>Partition</b>: usage profile as a partition of [0,1)"
+ },
+ {
+  "id": "I01",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "Collect coin",
+  "inp": "Collect(Coin)",
+  "exp": "true; Coins=1",
+  "target": "Wrong counter update",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: one equivalence class per item type"
+ },
+ {
+  "id": "I02",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "Collect potion",
+  "inp": "Collect(HealthPotion)",
+  "exp": "true; Potions=1",
+  "target": "Wrong counter update",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: one equivalence class per item type"
+ },
+ {
+  "id": "I03",
+  "mod": "Inventory",
+  "tech": "BVA",
+  "desc": "Potion cap of 3 enforced",
+  "inp": "4th Collect(HealthPotion)",
+  "exp": "false; Potions stays 3",
+  "target": "Missing cap -> potion hoarding; boundary &gt; vs &ge;",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: quantity capped<br/><b>Sensitivity</b>: (cap + 1)th item fails every run"
+ },
+ {
+  "id": "I04",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "Collecting \"None\" is rejected",
+  "inp": "Collect(None)",
+  "exp": "false; nothing changes",
+  "target": "Invalid pickup type accepted",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: only valid pickup types accepted"
+ },
+ {
+  "id": "I05",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "Potion heals 25 and is consumed",
+  "inp": "UsePotion at 50/100 HP",
+  "exp": "true; HP=75; Potions=0",
+  "target": "Heal and consume not coupled",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Redundancy",
+   "Visibility"
+  ],
+  "prin": "<b>Redundancy</b>: both effects (heal and consume) asserted<br/><b>Visibility</b>: HP and count observable"
+ },
+ {
+  "id": "I06",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "No potion -> cannot use",
+  "inp": "UsePotion with 0 potions",
+  "exp": "false; HP unchanged",
+  "target": "Missing resource check -> negative potions",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: missing-resource case fails immediately"
+ },
+ {
+  "id": "I07",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "Potion not wasted at full HP",
+  "inp": "UsePotion at 100/100",
+  "exp": "false; Potions stays 1",
+  "target": "Resource wasted at full HP",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Visibility",
+   "Sensitivity"
+  ],
+  "prin": "<b>Visibility</b>: potion count observable<br/><b>Sensitivity</b>: wasted potion fails every run"
+ },
+ {
+  "id": "I08",
+  "mod": "Inventory",
+  "tech": "BVA",
+  "desc": "Potion near full HP heals only the missing amount",
+  "inp": "UsePotion at 90/100",
+  "exp": "true; HP=100; potion consumed",
+  "target": "Boundary: over-heal near Max",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: boundary 90/100"
+ },
+ {
+  "id": "I09",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "Cannot use potion on a dead player",
+  "inp": "UsePotion at 0 HP",
+  "exp": "false; potion kept",
+  "target": "Use on dead entity -> revival (P2)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: no revival by item (P2)"
+ },
+ {
+  "id": "I10",
+  "mod": "Inventory",
+  "tech": "EP",
+  "desc": "Null health rejected",
+  "inp": "UsePotion(null)",
+  "exp": "ArgumentNullException",
+  "target": "Missing null check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: null argument fails immediately"
+ },
+ {
+  "id": "E01",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "Initial state is Idle",
+  "inp": "new EnemyBrain(6)",
+  "exp": "State=Idle",
+  "target": "Wrong initial state q0",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Redundancy"
+  ],
+  "prin": "<b>Redundancy</b>: initial state q0 of the model made explicit"
+ },
+ {
+  "id": "E02",
+  "mod": "EnemyAI",
+  "tech": "EP",
+  "desc": "Non-positive detection range rejected",
+  "inp": "EnemyBrain(0) and EnemyBrain(-1)",
+  "exp": "ArgumentException (both)",
+  "target": "Missing parameter check -> enemy can never (or always) detect",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Restriction</b>: DetectionRange &gt; 0 enforced<br/><b>Sensitivity</b>: invalid configuration fails at once"
+ },
+ {
+  "id": "E03",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "T1 Idle->Chase when player detected",
+  "inp": "Idle, d=5",
+  "exp": "Chase / MoveTowardPlayer",
+  "target": "Transition fault (T1/T2): wrong target state",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition",
+   "Visibility"
+  ],
+  "prin": "<b>Partition</b>: one test per transition of the model<br/><b>Visibility</b>: state and output both observable"
+ },
+ {
+  "id": "E04",
+  "mod": "EnemyAI",
+  "tech": "BVA",
+  "desc": "T1 boundary: d = DetectionRange detects",
+  "inp": "Idle, d=6",
+  "exp": "Chase / MoveTowardPlayer",
+  "target": "Boundary of guard T1 (&le; vs &lt;)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Partition"
+  ],
+  "prin": "<b>Sensitivity</b>: wrong operator at a guard fails every run<br/><b>Partition</b>: boundary of a guard class"
+ },
+ {
+  "id": "E05",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "T2 Idle stays Idle if player far",
+  "inp": "Idle, d=6.01",
+  "exp": "Idle / None",
+  "target": "Transition fault (T1/T2): wrong target state",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition",
+   "Visibility"
+  ],
+  "prin": "<b>Partition</b>: one test per transition of the model<br/><b>Visibility</b>: state and output both observable"
+ },
+ {
+  "id": "E06",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "T3 Chase->Idle when player escapes (d>LoseRange)",
+  "inp": "Chase, d=9.01",
+  "exp": "Idle / None",
+  "target": "Transition fault (T3): chase never ends",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition",
+   "Visibility"
+  ],
+  "prin": "<b>Partition</b>: one test per transition of the model<br/><b>Visibility</b>: state and output both observable"
+ },
+ {
+  "id": "E07",
+  "mod": "EnemyAI",
+  "tech": "BVA",
+  "desc": "T3 boundary: d = LoseRange keeps chasing",
+  "inp": "Chase, d=9",
+  "exp": "Chase / MoveTowardPlayer",
+  "target": "Boundary of guard T3 (&gt; vs &ge;)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity",
+   "Partition"
+  ],
+  "prin": "<b>Sensitivity</b>: wrong operator at a guard fails every run<br/><b>Partition</b>: boundary of a guard class"
+ },
+ {
+  "id": "E08",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "T4 Chase stays Chase while the player is inside the lose range",
+  "inp": "Chase, d=3",
+  "exp": "Chase / MoveTowardPlayer",
+  "target": "Transition or output fault (T4)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition",
+   "Visibility"
+  ],
+  "prin": "<b>Partition</b>: one test per transition of the model<br/><b>Visibility</b>: state and output both observable"
+ },
+ {
+  "id": "E09",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "T5 Idle->Dead when killed",
+  "inp": "Idle, alive=false",
+  "exp": "Dead / None",
+  "target": "Transition fault: death ignored (T5)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: death overrides every other transition"
+ },
+ {
+  "id": "E10",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "T6 Chase->Dead when killed",
+  "inp": "Chase, alive=false",
+  "exp": "Dead / None",
+  "target": "Transition fault: death ignored (T6)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: death overrides every other transition"
+ },
+ {
+  "id": "E11",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "T7 Dead is terminal",
+  "inp": "Dead, d=0, alive=true",
+  "exp": "Dead / None",
+  "target": "Terminal state escaped -> revival (T7)",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Restriction"
+  ],
+  "prin": "<b>Restriction</b>: Dead is absorbing (T7)"
+ },
+ {
+  "id": "E12",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "Hysteresis path: detect at 6, keep chasing up to 9, re-detect only inside 6",
+  "inp": "w = A B C B (d = 5, 8, 10, 8; alive)",
+  "exp": "States Chase, Chase, Idle, Idle; outputs Move, Move, None, None",
+  "target": "Path property: hysteresis (output string)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Visibility",
+   "Restriction"
+  ],
+  "prin": "<b>Visibility</b>: whole path of states and outputs observable<br/><b>Restriction</b>: hysteresis restricts state flicker"
+ },
+ {
+  "id": "E13",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "Full encounter path (transition sequence)",
+  "inp": "w = C A A B C, then (A, not alive): d = 20, 5, 1, 8, 10, then killed",
+  "exp": "States Idle, Chase, Chase, Chase, Idle, Dead; outputs None, Move, Move, Move, None, None",
+  "target": "Path property: full encounter (output string)",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Visibility",
+   "Partition"
+  ],
+  "prin": "<b>Visibility</b>: complete encounter observed<br/><b>Partition</b>: path built from tested transitions"
+ },
+ {
+  "id": "E14",
+  "mod": "EnemyAI",
+  "tech": "EP",
+  "desc": "Negative distance rejected",
+  "inp": "Update(-1, true)",
+  "exp": "ArgumentOutOfRangeException",
+  "target": "Missing input check (robustness)",
+  "dep": "Robustness",
+  "vv": "Ver",
+  "pl": [
+   "Sensitivity"
+  ],
+  "prin": "<b>Sensitivity</b>: invalid distance fails immediately"
+ },
+ {
+  "id": "E15",
+  "mod": "EnemyAI",
+  "tech": "ST",
+  "desc": "Model completeness & determinism: every state x input yields exactly one defined result",
+  "inp": "3 states x 6 distances x 2 alive-flags",
+  "exp": "No exception; identical result when repeated",
+  "target": "Model property: completeness and determinism",
+  "dep": "Reliability",
+  "vv": "Ver",
+  "pl": [
+   "Redundancy",
+   "Restriction",
+   "Sensitivity"
+  ],
+  "prin": "<b>Redundancy</b>: exhaustive cross-check independent of per-transition tests<br/><b>Restriction</b>: finite model makes full enumeration feasible<br/><b>Sensitivity</b>: repeated runs must agree every time"
+ },
+ {
+  "id": "G01",
+  "mod": "Integration",
+  "tech": "INT",
+  "desc": "Kill chain: 3 hits kill a 30 HP enemy, Died fires, drop roll 0.6 gives a coin",
+  "inp": "dmg 10 x3, Roll(0.6)",
+  "exp": "Died 1x; Coins=1",
+  "target": "Interface fault: Combat-Health-Loot-Inventory",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: units tested first, then composed (integration level)"
+ },
+ {
+  "id": "G02",
+  "mod": "Integration",
+  "tech": "INT",
+  "desc": "A critical hit shortens the fight: crit + normal hit kill a 30 HP enemy",
+  "inp": "damage 20 (crit), then 10",
+  "exp": "Dead after exactly 2 hits",
+  "target": "Interface fault: crit flag not reaching the damage rule",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: units tested first, then composed (integration level)"
+ },
+ {
+  "id": "G03",
+  "mod": "Integration",
+  "tech": "INT",
+  "desc": "A killed enemy stops acting (Health -> Brain)",
+  "inp": "Health 0, Brain.Update(alive=false)",
+  "exp": "Dead / None",
+  "target": "Interface fault: death not reaching AI",
+  "dep": "Safety",
+  "vv": "Ver",
+  "pl": [
+   "Visibility",
+   "Partition"
+  ],
+  "prin": "<b>Visibility</b>: death state propagates to the AI<br/><b>Partition</b>: integration of Health and EnemyBrain"
+ },
+ {
+  "id": "G04",
+  "mod": "Integration",
+  "tech": "INT",
+  "desc": "Potion use after touch hits restores HP (Combat+Health+Inventory)",
+  "inp": "enemy touches 10x3 then UsePotion",
+  "exp": "HP 100-30=70 -> 95; potion consumed",
+  "target": "Interface fault: Inventory-Health",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Partition"
+  ],
+  "prin": "<b>Partition</b>: units tested first, then composed (integration level)"
+ },
+ {
+  "id": "G05",
+  "mod": "Integration",
+  "tech": "INT",
+  "desc": "Touch hits are spaced by the hit cooldown (Cooldown+Combat+Health)",
+  "inp": "5 steps of 0.5 s, 10 damage whenever a touch is allowed",
+  "exp": "HP 70 (hits at 0 s, 1 s, 2 s)",
+  "target": "Interface fault: hit cooldown not applied -> damage every frame",
+  "dep": "Correctness",
+  "vv": "Ver",
+  "pl": [
+   "Restriction",
+   "Visibility"
+  ],
+  "prin": "<b>Restriction</b>: hit rate restricted by the cooldown<br/><b>Visibility</b>: HP after each step observable"
+ }
+]

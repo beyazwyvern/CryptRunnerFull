@@ -1,0 +1,12 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 26
+  productGUID: a853c23a33d9513024be103aea4b5e68
+  companyName: SEN4013
+  productName: CryptRunner
+  defaultScreenWidth: 1280
+  defaultScreenHeight: 720
+  activeInputHandler: 0

@@ -1,0 +1,14 @@
+digraph G { rankdir=LR; dpi=200; bgcolor=white; nodesep=0.7; ranksep=1.5;
+ node [shape=circle, fontname="DejaVu Sans", fontsize=13, style=filled, fillcolor="#eef3fb", color="#2b4c7e", width=1.1];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#444444"];
+ start [shape=point, width=0.15, fillcolor=black];
+ Idle; Chase; Dead [shape=doublecircle, fillcolor="#e8e8e8"];
+ start -> Idle;
+ Idle -> Idle [label="T2: d > 6 / None"];
+ Idle -> Chase [label="T1: d <= 6 / Move"];
+ Chase -> Chase [label="T4: d <= 9 / Move"];
+ Chase -> Idle [label="T3: d > 9 / None", constraint=false];
+ Idle:s -> Dead:s [label="T5: !alive / None", style=dashed];
+ Chase:s -> Dead:w [label="T6: !alive / None", style=dashed];
+ Dead -> Dead [label="T7: any / None"];
+}
