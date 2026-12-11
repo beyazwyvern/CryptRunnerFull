@@ -1,13 +1,9 @@
 using UnityEngine;
 using RogueMini.Core;
 
-// ============================================================================
-// GameHUD
-// Draws the text on top of the game: health, coins, potions, enemies left, the
-// controls, the latest message and the win / lose text.
-// It uses OnGUI (Unity's simple code-only GUI), so no Canvas or font has to be set up.
-// The text appears in the Game view while playing.
-// ============================================================================
+// text drawn on top of the game using onGUI, no canvas
+// health, coins, potions, remaining enemies, control scheme, combat log and win/lose text
+
 public class GameHUD : MonoBehaviour
 {
     // font 

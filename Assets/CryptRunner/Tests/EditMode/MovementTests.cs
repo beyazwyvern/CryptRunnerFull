@@ -6,7 +6,6 @@ namespace RogueMini.Tests
 {
     // Movement TESTS (keys and velocity interactions, level boundaries, vec2)
     // Window / General / Test Runner
-    // M01 - M15 in Project Report Test Results
 
     public class MovementTests
     {
